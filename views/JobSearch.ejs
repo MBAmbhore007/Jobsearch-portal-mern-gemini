@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Any Job</title>
+     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href= "./style2.css">
+</head>
+<body>
+    <form id="myForm" method="get">
+        <label for="idInput">Enter Job Role:</label>
+        <input type="text" id="idInput" name="jobRole" placeholder="e.g. Developer Jobs in Mumbai">
+  
+
+        <label for="submit">Search</label>
+        <input id="get" type="submit" value="GET" formaction="/get-Jobs">
+       
+
+           
+              <!-- <% if(locals.data && locals.data.length > 0){ %> 
+                    <h2>Resuts</h2>
+                    <div id="Main">
+                    <% for (let i = 0; i < locals.data.length; i++) { %>
+                        <div id="Result <%= i %> " class="SubResult">  
+                            <h3><%= locals.data[i].job_title %></h3>
+                            <p><strong>Company:</strong> <%= locals.data[i].employer_name %></p>
+                            <img src="<%= locals.data[i].employer_logo %>" alt="Company Logo" style="width:100px;height:100px;">
+                            <p><strong>Location:</strong> <%= locals.data[i].job_location %></p>
+                            <p><strong>Job Type:</strong> <%= locals.data[i].job_posted_at %></p>
+                            <p><strong>Employment Type:</strong> <%= locals.data[i].employment_type %></p>
+                            <button id="apply"><a href="<%= locals.data[i].job_apply_link %>">Apply</a></button>
+                           
+                        </div>
+                        <br>
+                    <% } %>
+                <% } else { %>
+                    <div class="no-results">
+                     <h3>😕 No jobs found for the given role and location.</h3>
+                    <p>Please try again with a different combination.</p>
+                     </div>
+                    <% } %>
+            </div> -->
+
+
+            <div class="container">
+  <% if (locals.data && locals.data.length > 0) { %>
+    <h2>Job Results</h2>
+    <div class="job-grid">
+      <% locals.data.forEach((job, i) => { %>
+        <div class="job-card">
+          <h3><%= job.title || "Job Title" %></h3>
+          <img src="<%= job.logo || 'https://via.placeholder.com/100?text=Logo' %>" alt="Company Logo" />
+          <p><strong>Company:</strong> <%= job.organization || "Unknown" %></p>
+          <p><strong>Location:</strong> <%= job.locations_derived || "N/A" %></p>
+          <a class="apply-btn" href="<%= job.url %>" target="_blank">Apply</a>
+        </div>
+      <% }) %>
+    </div>
+  <% } else if(locals.data && locals.data.length === 0){ %>
+    <div class="no-results">
+      <h3>No jobs found for the given input.</h3>
+    </div>
+  <% } %>
+</div>
+
+        
+    
+</body>
+</html>

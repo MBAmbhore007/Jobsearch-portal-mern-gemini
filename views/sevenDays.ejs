@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-DAYS</title>
+    <link rel="stylesheet" href="./style2.css">
+</head>
+<body>
+    <form id="myForm" method="get">
+        <label for="idInput">Enter Job Role:</label>
+        <input type="text" id="idInput" name="jobRole">
+  
+        <label for="secretInput">Location:</label>
+        <input type="text" id="loc" name="Loc">  
+
+        <label for="submit">Search</label>
+        <input id="get" type="submit" value="GET" formaction="/get-7days">
+       
+
+           
+                <% if(locals.data && locals.data.length > 0){ %>
+                    <h2>Job posted in Last 7 Days</h2>
+                    <div id="Main">
+                    <% for (let i = 0; i < locals.data.length; i++) { %>
+                        <div id="Result <%= i %> " class="SubResult">  
+                            <h3><%= locals.data[i].title %></h3>
+                            <p><strong>Company:</strong> <%= locals.data[i].organization %></p>
+                            <p><strong>Location:</strong> <%= locals.data[i].locations_derived %></p>
+                            <p><strong>Employment Type:</strong> <%= locals.data[i].employment_type %></p>
+                            <button id="apply"><a href="<%= locals.data[i].url %>">Apply</a></button>
+                        </div>
+                        <br>
+                    <% } %>
+                <% } else if(locals.data && locals.data.length === 0) { %>
+                    <div class="no-results">
+                     <h3>😕 No jobs found for the given role and location.</h3>
+                    <p>Please try again with a different combination.</p>
+                     </div>
+                    <% } %>
+            </div>
+        </div>
+</body>
+</html>

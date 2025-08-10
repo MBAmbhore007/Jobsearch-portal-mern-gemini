@@ -1,0 +1,139 @@
+ body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(to right, #f0f4f8, #d9e4f5);
+    }
+
+    h2 {
+      color: #004d40;
+      margin-top: 30px;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 20px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    label {
+      font-weight: 500;
+      color: #333;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+      width: 200px;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #00796b;
+    }
+
+    input[type="submit"] {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #004d40;
+    }
+
+    #Main {
+      margin-top: 30px;
+    }
+
+    .SubResult {
+      background: #ffffff;
+      border-left: 5px solid #00796b;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .SubResult:hover {
+      transform: translateY(-3px);
+    }
+
+    .SubResult h3 {
+      margin: 0 0 10px;
+      color: #00796b;
+    }
+
+    .SubResult p {
+      margin: 5px 0;
+      color: #333;
+    }
+
+    .SubResult strong {
+      color: #000;
+    }
+
+    .SubResult button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      background-color: #00796b;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .SubResult button a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .SubResult button:hover {
+      background-color: #004d40;
+    }
+
+
+    
+
+    @media screen and (max-width: 600px) {
+      form {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      input[type="text"] {
+        width: 100%;
+      }
+
+      input[type="submit"] {
+        width: 100%;
+      }
+    }
+
+.no-results {
+  margin-top: 40px;
+  text-align: center;
+  padding: 30px;
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  border-radius: 10px;
+  font-size: 16px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+}
